@@ -1,0 +1,26 @@
+name: Lint Test Build-Deploy
+
+on: push
+
+jobs:
+    lint-test-build:
+        runs-on: ubuntu-Latest
+
+        steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+        
+        - name: Install dependencies
+          run: npm install
+
+        - name: Run Lint
+          run: npm run lint
+
+        - name: Run Tests
+          run: npm test
+
+        - name: Build project
+          run: npm run build
+
+        - name: Simulate deployment
+          run: echo "Deploying project..."

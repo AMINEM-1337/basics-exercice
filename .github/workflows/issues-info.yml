@@ -1,0 +1,13 @@
+name: Output Issue Information
+
+on: issues
+
+jobs:
+    info:
+        runs-on: ubuntu-Latest
+
+        steps:
+        - name: Output issue information
+          run: |
+            echo '${{ toJson(github)}}'
+          
