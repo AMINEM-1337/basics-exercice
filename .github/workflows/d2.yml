@@ -3,37 +3,46 @@ name: Lint Test Build-d2
 on: push
 
 jobs:
-    lint:
-        runs-on: ubuntu-Latest
+  lint:
+    runs-on: ubuntu-latest
 
-        steps:
-        - name: get code
-          uses: actions/checkout@v4
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
 
-        - name: Install dependencies
-          run: npm runinstall
+      - name: Install dependencies
+        run: npm install
 
-        - name: Run Lint
-          run: npm run lint
-    test:
-        runs-on: ubuntu-Latest
+      - name: Run lint
+        run: npm run lint
 
-        steps:
-        - name: get code
-          uses: actions/checkout@v4
-        
-        - name: Install dependencies
-          run: npm install
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
 
-        - name: Run Tests
-          run: npm run test
-    build:
-        runs-on: ubuntu-Latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
 
-        steps:
+      - name: Install dependencies
+        run: npm install
 
-        - name: Build project
-          run: npm run build
+      - name: Run tests
+        run: npm run test
 
-        - name: deploy code
-          run: echo "Deploying code..."
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build
+
+      - name: Deploy code
+        run: echo "Deploying code..."
