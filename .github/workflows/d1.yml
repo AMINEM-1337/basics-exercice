@@ -1,4 +1,4 @@
-name: Lint Test Build-Deploy
+name: Lint Test Build-d1
 
 on: push
 
@@ -7,20 +7,20 @@ jobs:
         runs-on: ubuntu-Latest
 
         steps:
-        - name: Checkout repository
+        - name: get code
           uses: actions/checkout@v4
         
         - name: Install dependencies
           run: npm install
 
-        - name: Run Lint
+        - name: RunLint
           run: npm run lint
 
         - name: Run Tests
-          run: npm test
+          run: npm run test
 
         - name: Build project
           run: npm run build
 
-        - name: Simulate deployment
-          run: echo "Deploying project..."
+        - name: deploy code
+          run: echo "Deploying code..."

@@ -1,0 +1,39 @@
+name: Lint Test Build-d2
+
+on: push
+
+jobs:
+    lint:
+        runs-on: ubuntu-Latest
+
+        steps:
+        - name: get code
+          uses: actions/checkout@v4
+
+        - name: Install dependencies
+          run: npm runinstall
+
+        - name: Run Lint
+          run: npm run lint
+    test:
+        runs-on: ubuntu-Latest
+
+        steps:
+        - name: get code
+          uses: actions/checkout@v4
+        
+        - name: Install dependencies
+          run: npm install
+
+        - name: Run Tests
+          run: npm run test
+    build:
+        runs-on: ubuntu-Latest
+
+        steps:
+
+        - name: Build project
+          run: npm run build
+
+        - name: deploy code
+          run: echo "Deploying code..."
